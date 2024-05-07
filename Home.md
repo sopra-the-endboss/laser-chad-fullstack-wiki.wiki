@@ -13,7 +13,13 @@ Refer to the README of the root
 ## Repository images to harbor
 ## Testing and Code Quality
 
-# Backend microservices
+# Backend microservices with API documentation
+## Setup (APIG)
+## Microservice cart
+## Microservice product-microservice
+## Microservice distributor
+## Microservice category
+## Microservice order
 
 # Organization and project structure
 ## Kanban Board
