@@ -6,6 +6,25 @@ The following subpages document our different microservice API endpoints.
 <code>Key : product_id</code>
 
 
+#### Get all products
+
+<details>
+<summary><code>GET</code> <code><b>/product</b></code> <code>Get all products from the data base</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | None      |  required | N/A   | N/A  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `{"product_id":product_id}`                          | Success
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+</details>
+
 
 
 #### Create new product
