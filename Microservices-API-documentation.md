@@ -1,4 +1,24 @@
-The following subpages document our different microservice API endpoints.
+The following subpages document our different microservice API endpoints.  
+In order to enable CORS support, each endpoint of any microservice must offer an OPTION endpoint which sends the appropriate headers for the prefetch with the server. See [here](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html) for more information
+
+# Options
+<details>
+<summary><code>OPTIONS</code> <code><b>/**/*</b></code> <code>Respond with appropirate CORS headers</code></summary>
+
+### Response Code
+<code>200</code>
+
+##### Responses Headers
+> | name      |  value  |
+> |-----------|-----------|
+> | Access-Control-Allow-Headers | '*' |
+> | Access-Control-Allow-Origin | '*' |
+> | Access-Control-Allow-Methods | 'GET,POST,PUT,DELETE,OPTIONS' |
+> | Content-Type | 'application/json' |
+</details>
+
+
+
 
 # Product
 
