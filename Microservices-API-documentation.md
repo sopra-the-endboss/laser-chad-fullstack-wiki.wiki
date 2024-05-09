@@ -469,7 +469,6 @@ The items in the request body contain at least those fields
     },
     "products": {
         "type": "array",
-        "minItems": 0,
         "items": {
             "type": "object",
             "required": [
