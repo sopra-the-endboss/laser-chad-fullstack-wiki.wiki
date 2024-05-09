@@ -730,3 +730,81 @@ The items in the response contain objects with this schema
 }
 ```
 </details>
+
+
+
+# MyShop
+
+#### Dynamo Database Schema
+Tablename : product-table
+<code>Key : product_id</code>
+
+
+<details>
+<summary><code>GET</code> <code><b>/my-shop/{seller_id}</b></code> <code>Get all products listed under a specific seller</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | seller_id      |  required | string   | The seller for which all the products should be fetched  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `Iterable containing products`                          | Success. Iterable can be empty.
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+
+##### Schema product
+The items in the response contain objects with this schema
+```json
+{
+    "type": "object",
+    "properties": {
+        "product_id": {
+            "type": "string"
+        },
+        "product": {
+            "type": "string"
+        },
+        "highlighted": {
+            "type": "boolean"
+        },
+        "images": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "price": {
+            "type": "number"
+        },
+        "formatted_text": {
+            "type": "string"
+        },
+        "category": {
+            "type": "string"
+        },
+        "brand": {
+            "type": "string"
+        },
+        "seller_id": {
+            "type": "string"
+        }
+    },
+    "required": ["product_id", "product", "price", "seller_id"]
+}
+```
+</details>
+
+
+
+
+
+
+# Order
+
+#### Dynamo Database Schema
+Tablename : distributor-table
+<code>Key : distributor_id</code>
