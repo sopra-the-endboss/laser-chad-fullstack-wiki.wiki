@@ -455,9 +455,9 @@ The PUT method does not create a new cart if there is no cart entry for the give
 
 > | http code     | content-type                      | response                                     | description |
 > |---------------|-----------------------------------|----------------------------------------------|----------------|
-> | `200`         | `application/json`        | `{"user_id":user_id, "products":[]}` | Success, cart for user_id created
+> | `200`         | `application/json`        | `{"user_id":user_id, "products":[]}` | Success, cart for user_id updated
 > | `400`         | `application/json`                | `{"code":"400","message":"Table not found or pathParameter not found or invalid or the put operation failed"}` | The DynamoDB table for the cart is not found, or the pathParameter is not found or invalid, or the put operation failed
-> | `404`         | `application/json`                | `{"code":"409","message":"There is no cart with user_id"}` | There is no cart for user_id
+> | `404`         | `application/json`                | `{"code":"404","message":"There is no cart with user_id"}` | There is no cart for user_id
 > | `500`         | `application/json`                | `{"code":"500","message":"There are duplicates in the carts product array or negative quantities in the products array"}` | If a cart contains duplicated product_id or a negative quantity abort
 
 ##### Schema cart item
@@ -488,3 +488,141 @@ The items in the request body contain at least those fields
 }
 ```
 </details>
+
+<details>
+<summary><code>PUT</code> <code><b>/cart/batch/{user_id}</b></code> <code>Replace an existing products array for a user_id with the new products array from the body. It will always overwrite the table entry for user_id, if found.</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id   |  required | string   | The ID of the user for which to update the whole cart |
+
+##### Request Body
+```json
+"type": "object",
+"required": [
+    "products"
+],
+"properties": {
+    "products": {
+    "type": "array",
+    "minItems": 0,
+    "items": {
+        "type": "object",
+        "required": [
+            "product_id",
+            "quantity"
+        ],
+        "properties": {
+            "product_id": {
+                "type": "string"
+            },
+            "quantity": {
+                "type": "number"
+            }
+        }
+    }   
+}
+```
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `{"user_id":user_id, "products":[]}` | Success, cart for user_id updated
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found or pathParameter not found or invalid or the put operation failed"}` | The DynamoDB table for the cart is not found, or the pathParameter is not found or invalid, or the put operation failed
+> | `404`         | `application/json`                | `{"code":"404","message":"There is no cart with user_id"}` | There is no cart for user_id
+
+##### Schema cart item
+The items in the request body contain at least those fields
+```json
+{
+    "user_id": {
+        "type": "string"
+    },
+    "products": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+            "type": "object",
+            "required": [
+                "product_id",
+                "quantity"
+            ],
+            "properties": {
+                "product_id": {
+                    "type": "string"
+                },
+                "quantity": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}
+```
+</details>
+
+<details>
+<summary><code>DELETE</code> <code><b>/cart/{user_id}</b></code> <code>Decrease or delete a product in an existing cart for a specific user. If the quantity before the execution is 1, remove the product from the products array. Do nothing if the product specified in the body is not present in the cart.</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id   |  required | string   | The ID of the user for which to decrease a product by one in the cart |
+
+##### Request Body
+```json
+"type" : "object",
+"required" : ["product_id"],
+"properties" : {
+    "product_id" : {
+        "type": "string"
+    }
+}
+```
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `Updated cart` | Success, cart for user_id updated
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found or pathParameter not found or invalid or the put operation failed"}` | The DynamoDB table for the cart is not found, or the pathParameter is not found or invalid, or the put operation failed
+> | `404`         | `application/json`                | `{"code":"404","message":"There is no cart with user_id"}` | There is no cart for user_id
+> | `500`         | `application/json`                | `{"code":"500","message":"There are duplicates in the carts product array or negative quantities in the products array"}` | If a cart contains duplicated product_id or a negative quantity abort
+
+##### Schema cart item
+The items in the request body contain at least those fields
+```json
+{
+    "user_id": {
+        "type": "string"
+    },
+    "products": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+            "type": "object",
+            "required": [
+                "product_id",
+                "quantity"
+            ],
+            "properties": {
+                "product_id": {
+                    "type": "string"
+                },
+                "quantity": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}
+```
+
+</details>
+
+
+
