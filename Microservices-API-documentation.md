@@ -621,8 +621,112 @@ The items in the request body contain at least those fields
     }
 }
 ```
-
 </details>
 
 
 
+
+# Category
+
+#### Dynamo Database Schema
+Tablename : category-table
+<code>Key : category_id</code>
+
+
+<details>
+<summary><code>GET</code> <code><b>/category/{category_id}</b></code> <code>Get all categories or a specific category</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | category_id      |  optional | string   | If specified, the category for which the database entry should be fetched  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `Iterable containing categories`                          | Success. Iterable can be empty.
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+
+##### Schema product
+The items in the response contain objects with this schema
+```json
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "properties": {
+        "category_id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "options": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": ["category_id", "name", "options"]
+}
+```
+</details>
+
+
+
+
+
+# Distributor
+
+#### Dynamo Database Schema
+Tablename : distributor-table
+<code>Key : distributor_id</code>
+
+<details>
+<summary><code>GET</code> <code><b>/distributor/{distributor_id}</b></code> <code>Get all distributors or a specific distributor</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | distributor_id      |  optional | string   | If specified, the distributor for which the database entry should be fetched  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `Iterable containing distributors`                          | Success. Iterable can be empty.
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+
+##### Schema product
+The items in the response contain objects with this schema
+```json
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "properties": {
+        "distributor_id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "industry": {
+            "type": "string"
+        },
+        "headquarters": {
+            "type": "string"
+        },
+        "numberOfEmployees": {
+            "type": "number"
+        },
+        "foundationYear": {
+            "type": "number"
+        }
+    },
+    "required": ["distributor_id", "name", "industry", "headquarters", "numberOfEmployees", "foundationYear"]
+}
+```
+</details>
