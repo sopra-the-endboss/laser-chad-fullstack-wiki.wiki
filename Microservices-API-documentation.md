@@ -335,3 +335,157 @@ The item that is retunred contains the following fields
 }
 ```
 </details>
+
+
+
+# Cart
+
+#### Dynamo Database Schema
+Tablename : cart-table
+<code>Key : user_id</code>
+
+<details>
+<summary><code>GET</code> <code><b>/cart/{user_id}</b></code> <code>Get the cart of a specific user</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id   |  required | string   | The ID of the user for which to get the cart |
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `{"user_id": str, "products": [{"product_id":str, "quantity":int, ...}, ...]}` | Success
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The table is not found
+> | `400`         | `application/json`                | `{"code":"400","message":"Invalid user_id parameter"}` | The parameter user_id is invalid
+> | `404`         | `application/json`                | `{"code":"404","message":"No cart for user_id"}` | The user_id does not have a cart entry in the table
+> | `500`         | `application/json`                | `{"code":"500","message":"Duplicates the products of a cart found"}` | If a cart contains duplicates products entries, abort
+> | `500`         | `application/json`                | `{"code":"500","message":"Negative quantity found"}` | If a product in a cart contains a negative quantity, abort
+
+##### Schema cart
+The items of the cart follow this schema. Each object in the `products` array can contain any other fields.
+```json
+{
+    "user_id": {
+        "type": "string"
+    },
+    "products": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+            "type": "object",
+            "required": [
+                "product_id",
+                "quantity"
+            ],
+            "properties": {
+                "product_id": {
+                    "type": "string"
+                },
+                "quantity": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}
+```
+</details>
+
+<details>
+<summary><code>POST</code> <code><b>/cart/{user_id}</b></code> <code>Create an empty cart for a specific user</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id   |  required | string   | The ID of the user for which to create the cart |
+
+##### Request Body
+empty
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `{"user_id":user_id, "products":[]}` | Success, cart for user_id created
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found or pathParameter not found or invalid or the put operation failed"}` | The DynamoDB table for the cart is not found, or the pathParameter is not found or invalid, or the put operation failed
+> | `409`         | `application/json`                | `{"code":"409","message":"There is already a cart with this user_id"}` | There is already a cart with this user_id in the table
+
+##### Schema cart item
+The items in the request body contain at least those fields
+```json
+{
+    "user_id": {
+        "type": "string"
+    },
+    "products": {
+        "type": "array"
+    }
+}
+```
+</details>
+
+<details>
+<summary><code>PUT</code> <code><b>/cart/{user_id}</b></code> <code>Increase quantity for an existing cart for a specific user for a product by one. Create a new entry in the products array if the product does not yet exist in the cart</code></summary>
+
+##### Note
+The PUT method does not create a new cart if there is no cart entry for the given user_id, but returns 404. Creation of cart items is restricted to the POST method.
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id   |  required | string   | The ID of the user for which to update the cart |
+
+##### Request Body
+```json
+"type" : "object",
+"required" : ["product_id"],
+"properties" : {
+    "product_id" : {
+        "type": "string"
+    }
+}
+```
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `{"user_id":user_id, "products":[]}` | Success, cart for user_id created
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found or pathParameter not found or invalid or the put operation failed"}` | The DynamoDB table for the cart is not found, or the pathParameter is not found or invalid, or the put operation failed
+> | `404`         | `application/json`                | `{"code":"409","message":"There is no cart with user_id"}` | There is no cart for user_id
+> | `500`         | `application/json`                | `{"code":"500","message":"There are duplicates in the carts product array or negative quantities in the products array"}` | If a cart contains duplicated product_id or a negative quantity abort
+
+##### Schema cart item
+The items in the request body contain at least those fields
+```json
+{
+    "user_id": {
+        "type": "string"
+    },
+    "products": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+            "type": "object",
+            "required": [
+                "product_id",
+                "quantity"
+            ],
+            "properties": {
+                "product_id": {
+                    "type": "string"
+                },
+                "quantity": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}
+```
+</details>
