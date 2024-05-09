@@ -41,8 +41,40 @@ In order to enable CORS support, each endpoint of any microservice must offer an
 
 > | http code     | content-type                      | response                                     | description |
 > |---------------|-----------------------------------|----------------------------------------------|----------------|
-> | `200`         | `application/json`        | `{"product_id":product_id}`                          | Success
+> | `200`         | `application/json`        | `Iterable containing products`                          | Success
 > | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+
+##### Schema product
+The items in the response contain at least those fields
+```json
+{
+    "product_id": {
+        "type": "string"
+    },
+    "product": {
+        "type": "string"
+    },
+    "images": {
+        "type": "array",
+        "items": {
+            "type": "string"
+        }
+    },
+    "price": {
+        "type": "number"
+    },
+    "category": {
+        "type": "string"
+    },
+    "brand": {
+        "type": "string"
+    },
+    "seller_id": {
+        "type": "string"
+    }
+}
+```
+
 </details>
 
 
