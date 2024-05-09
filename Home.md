@@ -15,11 +15,7 @@ Refer to the README of the root
 
 # Backend microservices with API documentation
 ## Setup (APIG)
-## Microservice cart
-## Microservice product-microservice
-## Microservice distributor
-## Microservice category
-## Microservice order
+## Diagram which microservice is located/hosted in which container
 
 # Organization and project structure
 ## Kanban Board
