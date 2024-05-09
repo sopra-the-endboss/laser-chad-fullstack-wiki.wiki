@@ -432,7 +432,7 @@ The items in the request body contain at least those fields
 <summary><code>PUT</code> <code><b>/cart/{user_id}</b></code> <code>Increase quantity for an existing cart for a specific user for a product by one. Create a new entry in the products array if the product does not yet exist in the cart</code></summary>
 
 ##### Note
-The PUT method does not create a new cart if there is no cart entry for the given user_id, but returns 404. Creation of cart items is restricted to the POST method.
+The PUT method does not create a new cart if there is no cart entry for the given user_id, but returns 404. Creation of cart items is restricted to the POST method. Also, this method (unlike the `PUT /batch/{user_id}`) does only accept one product_id to increase the quantity on.
 
 ##### Parameters
 
