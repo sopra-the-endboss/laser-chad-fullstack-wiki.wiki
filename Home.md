@@ -16,6 +16,8 @@ Refer to the README of the root
 # Backend microservices with API documentation
 ## Setup (APIG)
 ## Diagram which microservice is located/hosted in which container
+## API documentation
+[Refer to the API documentation page]()
 
 # Organization and project structure
 ## Kanban Board
