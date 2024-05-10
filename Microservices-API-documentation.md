@@ -806,5 +806,176 @@ The items in the response contain objects with this schema
 # Order
 
 #### Dynamo Database Schema
-Tablename : distributor-table
-<code>Key : distributor_id</code>
+Tablename : order-table
+<code>Key : user_id</code>
+
+<details>
+<summary><code>GET</code> <code><b>/order/{user_id}</b></code> <code>Get all orders or orders for a specific user</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id      |  optional | string   | If specified, the user for which the database entry with the orders should be fetched  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `Iterable containing orders`                          | Success. Iterable can be empty.
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+
+##### Schema order item
+The items in the response contain objects with this schema
+```json
+{
+    "type": "object",
+    "properties": {
+        "user_id": {
+            "type": "string"
+        },
+        "orders": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "order_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "products": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": ["order_id", "status", "products"]
+            }
+        }
+    },
+    "required": ["user_id", "orders"]
+}
+```
+</details>
+
+<details>
+<summary><code>POST</code> <code><b>/order/{user_id}</b></code> <code>Create a new order for a specific user and delete all corresponding cart entries in the cart table</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id      |  required | string   | The user for which to add an order and delete the cart  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `The new order we created`                          | Success. Iterable can be empty.
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+> | `400`         | `application/json`                | `{"code":"400","message":"Parameter not found or invalid"}` | The parameter is invalid
+> | `404`         | `application/json`                | `{"code":"404","message":"No cart found for this user"}` | The supplied user does not have a cart in the cart table
+
+##### Schema order
+```json
+{
+    "type": "object",
+    "properties": {
+        "order_id": {
+            "type": "string"
+        },
+        "status": {
+            "type": "string"
+        },
+        "products": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+                "type": "object",
+                "required": [
+                    "product_id",
+                    "quantity"
+                ],
+                "properties": {
+                    "product_id": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": "number"
+                    }
+                }
+            }
+        }
+    },
+    "required": ["user_id", "orders"]
+}
+```
+</details>
+
+<details>
+<summary><code>PUT</code> <code><b>/order/{user_id}</b></code> <code>Update a specific order for a specific user to a new status</code></summary>
+
+##### Parameters
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | user_id      |  required | string   | The user for which to update the order status  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | order_id |  required | string   | The ID of the order for which we update the status |
+> | status |  required | string   | The new status |
+
+
+##### Responses
+
+> | http code     | content-type                      | response                                     | description |
+> |---------------|-----------------------------------|----------------------------------------------|----------------|
+> | `200`         | `application/json`        | `The new order item`                          | Success. Iterable can be empty.
+> | `400`         | `application/json`                | `{"code":"400","message":"Table not found"}` | The Dynamo table is not found
+> | `400`         | `application/json`                | `{"code":"400","message":"Parameter not found or invalid"}` | The parameter is invalid
+> | `400`         | `application/json`                | `{"code":"400","message":"Body invalid"}` | The body is invalid and cannot be parsed
+> | `404`         | `application/json`                | `{"code":"404","message":"No order item found for this user"}` | The supplied user does not have an order item on which we can update the status
+
+##### Schema order
+```json
+{
+    "type": "object",
+    "properties": {
+        "user_id": {
+            "type": "string"
+        },
+        "orders": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "order_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "products": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": ["order_id", "status", "products"]
+            }
+        }
+    },
+    "required": ["user_id", "orders"]
+}
+```
+</details>
+
