@@ -26,7 +26,6 @@ In order to enable CORS support, each endpoint of any microservice must offer an
 Tablename : product-table
 <code>Key : product_id</code>
 
-#### API methods
 <details>
 <summary><code>GET</code> <code><b>/product</b></code> <code>Get all products from the data base</code></summary>
 
@@ -138,8 +137,6 @@ The table `product-comment-table` is also checked an all comments with the produ
 #### Dynamo Database Schema
 Tablename : product-comment-table
 <code>Key : product_id</code>
-
-#### API methods
 
 <details>
 <summary><code>GET</code> <code><b>/product-comment/{product_id}</b></code> <code>Get all comments for all or a specific product</code></summary>
