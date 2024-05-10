@@ -33,7 +33,18 @@ For the tracking of the code quality, Qodana is used (https://www.jetbrains.com/
 
 # Backend microservices with API documentation
 For a full API documentation [refer to the API documentation page](https://github.com/sopra-the-endboss/laser-chad-fullstack-wiki/wiki/Microservices-API-documentation)
-## Setup (APIG)
+
+## Setup of the API Gateway
+Refer to the [README](https://github.com/sopra-the-endboss/laser-chad-fullstack/blob/main/README.md) for an in-depth description of the deployment order. All backend microservices use some common infrastructure, namely the API Gateway and the lambda function to handle the OPTIONS methods. Upon deployment, this is the order in which those services are created:
+1. The API Gateway is created
+2. A separate service broadcasts the URL of the created API Gateway to the frontend
+3. A lambda function which returns CORS headers is created and can be used for route integrations
+4. A new microservice can now use the resources from step 1 to 3 to deploy its own routes and lambda functions
+
+![API Gateway deployment order](https://github.com/sopra-the-endboss/laser-chad-fullstack/blob/main/backend/setup_deployment_apig.drawio.svg)
+
+
+
 
 
 # Organization and project structure
