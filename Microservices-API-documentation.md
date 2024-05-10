@@ -765,26 +765,8 @@ The items in the response contain objects with this schema
         "product": {
             "type": "string"
         },
-        "highlighted": {
-            "type": "boolean"
-        },
-        "images": {
-            "type": "array",
-            "items": {
-                "type": "string"
-            }
-        },
         "price": {
             "type": "number"
-        },
-        "formatted_text": {
-            "type": "string"
-        },
-        "category": {
-            "type": "string"
-        },
-        "brand": {
-            "type": "string"
         },
         "seller_id": {
             "type": "string"
