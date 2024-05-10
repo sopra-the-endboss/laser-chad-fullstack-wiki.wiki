@@ -20,10 +20,16 @@ For a detailed explanation on how to deploy the application, please refer to the
 There the full workflow and the deployment order is explained in detail.
 
 # CI/CD
-The project uses Github Actions for all CI/CD related tasks. There are two basic Actions that are triggered on push on `main`.  
+The project uses Github Actions for all CI/CD related tasks. There are two basic Actions that are triggered on push on `main`.
+1. Pushing pre-built images to the harbor
+2. Testing and Code Quality
 
 ## Repository images to harbor
+In order to facilitate the deployment of the application, each push on `main` triggers the CICD pipeline to build the images and push them to the harbor. Refer to the [README](https://github.com/sopra-the-endboss/laser-chad-fullstack/blob/main/README.md) for a description of the tag and where to locate the images on the harbor.  
+The goal of this integration is to enable the deployment via a pull from the harbor instead of building the images yourself. By simply pulling and starting the containers the deployment should be straightforward.
+
 ## Testing and Code Quality
+For the tracking of the code quality, Qodana is used (https://www.jetbrains.com/de-de/qodana/). The Qodana cloud service enables for each push on `main` to scan the repository and create an automatic report regarding the code quality and possible vulnearbilities and bugs in the source code. Each Action run generates a new report which can be looked at [here](https://qodana.cloud/organizations/p4EKM).
 
 # Backend microservices with API documentation
 For a full API documentation [refer to the API documentation page](https://github.com/sopra-the-endboss/laser-chad-fullstack-wiki/wiki/Microservices-API-documentation)
