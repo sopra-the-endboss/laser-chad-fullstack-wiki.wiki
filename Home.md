@@ -32,6 +32,7 @@ explain how we organized the issues with linked branches, e.g. one branch per is
 ## Known limitations
 - Upon the first loading of the application, sometimes the fetch of the products from the backend fails, which leads to a need to refresh the page.
 - The lambda hander services started by the localstack containers take some time when used for the first time. This startup of the container leads to up to 20 seconds loading on the first usage of the website. This is due to the localstack setup and could surely be circumvented with real AWS services.
+- Sometimes when using a category or product search filter in the navigation bar, the view will not refresh when clicking the "Overview" tab. Then a click on the serach icon in the top right removes the filter.
 
 ## Further work
 - Support image upload by including S3 Storage. This feature is currently limited due to the focus on localstack development instead of the real AWS services.
