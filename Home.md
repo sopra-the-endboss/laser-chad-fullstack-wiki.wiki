@@ -6,25 +6,29 @@ Anybody can sign up as a buyer and/or seller and offer any products they want to
 The focus is the easy of use, where only a few clicks enable anybody to sign up and post available products. The platform features a search function, category filters, comments for products as well as a simple checkout mechanism.  
 Whether you want to sell or buy electornics, the LaserChads platform's got your back!
 
+
+
 # Description of the high level architecture
 The project consists of a frontend and a backend component. The backend infrastructure follows a strict microservice oriented architecture, using localstack to emulate AWS services. This architecture guarantees a strong availabilty and scalability of the backend. The usage of the localstack services makes it possible to run the project on actual AWS cloud services with ease.  
+
+![Highlevel Architecture](https://github.com/sopra-the-endboss/laser-chad-fullstack/blob/main/ASE%20Architecture%20Diagram-Architecture%20Overview_1.drawio.svg)
 
 
 
 # How to run it
-Refer to the README of the root
-## Explain the deployment
-## Manual deployment
+For a detailed explanation on how to deploy the application, please refer to the [README of the main repo](https://github.com/sopra-the-endboss/laser-chad-fullstack/tree/main).  
+There the full workflow and the deployment order is explained in detail.
 
 # CI/CD
+The project uses Github Actions for all CI/CD related tasks. There are two basic Actions that are triggered on push on `main`.  
+
 ## Repository images to harbor
 ## Testing and Code Quality
 
 # Backend microservices with API documentation
+For a full API documentation [refer to the API documentation page](https://github.com/sopra-the-endboss/laser-chad-fullstack-wiki/wiki/Microservices-API-documentation)
 ## Setup (APIG)
-## Diagram which microservice is located/hosted in which container
-## API documentation
-[Refer to the API documentation page](https://github.com/sopra-the-endboss/laser-chad-fullstack-wiki/wiki/Microservices-API-documentation)
+
 
 # Organization and project structure
 ## Kanban Board
@@ -32,7 +36,10 @@ link to board, explain how we organized the sprints and the issues
 ## Branching regime
 explain how we organized the issues with linked branches, e.g. one branch per issue 
 
+
+
 # Known limitations and further work
+
 ## Known limitations
 - Upon the first loading of the application, sometimes the fetch of the products from the backend fails, which leads to a need to refresh the page.
 - The lambda hander services started by the localstack containers take some time when used for the first time. This startup of the container leads to up to 20 seconds loading on the first usage of the website. This is due to the localstack setup and could surely be circumvented with real AWS services.
