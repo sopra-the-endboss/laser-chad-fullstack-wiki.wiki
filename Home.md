@@ -3,9 +3,13 @@ This is the wiki for the group LaserChad in the course 2024 Advanced Software En
 # What the project is about
 The original LaserChads Ecommerce platform is a all-purpose Ecommerce store with a strong focus on electronic products and consumer electronics.
 Anybody can sign up as a buyer and/or seller and offer any products they want to in his or her shop.
-The focus is the easy of use, where only a few clicks enable anybody to sign up and post available products. The platform features a search function, category filters, comments for products as well as 
+The focus is the easy of use, where only a few clicks enable anybody to sign up and post available products. The platform features a search function, category filters, comments for products as well as a simple checkout mechanism.  
+Whether you want to sell or buy electornics, the LaserChads platform's got your back!
 
 # Description of the high level architecture
+The project consists of a frontend and a backend component. The backend infrastructure follows a strict microservice oriented architecture, using localstack to emulate AWS services. This architecture guarantees a strong availabilty and scalability of the backend. The usage of the localstack services makes it possible to run the project on actual AWS cloud services with ease.  
+
+
 
 # How to run it
 Refer to the README of the root
