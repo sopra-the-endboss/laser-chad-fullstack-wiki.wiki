@@ -49,7 +49,9 @@ Refer to the [README](https://github.com/sopra-the-endboss/laser-chad-fullstack/
 
 # Organization and project structure
 ## Kanban Board
-link to board, explain how we organized the sprints and the issues
+To organize our team we created the organization [sopra-the-endboss](https://github.com/sopra-the-endboss). There we have our repositories, the [main repository](https://github.com/sopra-the-endboss/laser-chad-fullstack) and the [wiki repository](https://github.com/sopra-the-endboss/laser-chad-fullstack-wiki).  
+We created issues in the main repository, according to our Envisioning document. Furthermore, we created a [Kanban board](https://github.com/orgs/sopra-the-endboss/projects/1) where we organized our work into the 3-week sprints. In weekly meetings and more frequent stand-ups, we keept the other teammembers up to date with our tasks and progress.
+
 ## Branching regime
 explain how we organized the issues with linked branches, e.g. one branch per issue 
 
@@ -65,5 +67,6 @@ explain how we organized the issues with linked branches, e.g. one branch per is
 ## Further work
 - Support image upload by including S3 Storage. This feature is currently limited due to the focus on localstack development instead of the real AWS services.
 - A user can comment on any product, not only the ones he has bought.
+- The shopping cart could be further imporved to support multiple devices. It should be synchronized on each add or remove so that other deviced will be updated with the most current shopping cart in real time.
 
 
