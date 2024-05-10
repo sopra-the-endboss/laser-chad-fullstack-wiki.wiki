@@ -53,7 +53,9 @@ To organize our team we created the organization [sopra-the-endboss](https://git
 We created issues in the main repository, according to our Envisioning document. Furthermore, we created a [Kanban board](https://github.com/orgs/sopra-the-endboss/projects/1) where we organized our work into the 3-week sprints. In weekly meetings and more frequent stand-ups, we keept the other teammembers up to date with our tasks and progress.
 
 ## Branching regime
-explain how we organized the issues with linked branches, e.g. one branch per issue 
+Since we organized all our work around the issues, we followed the strategy to create a new branch for each separate issue. This allowed us to keep branches small which minimized merge conflicts and allowed a smooth collaboration. Whenever neccesary, we worked together on issues and branches that overlapped.  
+Whenever a feature or issue was developed to our satisfaction, we merged it into main where it had to pass all the CICD checks.
+
 
 
 
