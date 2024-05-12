@@ -33,6 +33,7 @@ For the tracking of the code quality, Qodana is used (https://www.jetbrains.com/
 
 # Backend microservices with API documentation
 For a full API documentation [refer to the API documentation page](https://github.com/sopra-the-endboss/laser-chad-fullstack-wiki/wiki/Microservices-API-documentation)
+The microservices containers merely serve to deploy the lambda functions at start-up time. After this they are terminated. The actual microservice functionality of the application comes from the lambda functions, which have the ability to scale individually and automatically. Originally we intnded to create a separate microservice container to deploy related groups of lambda functions to also create some encapsulation in the deploy process, but for performance reasons when running the application locally, we bundled the deployment of many lambda functions into the product-microservice container.
 
 ## Setup of the API Gateway
 Refer to the [README](https://github.com/sopra-the-endboss/laser-chad-fullstack/blob/main/README.md) for an in-depth description of the deployment order. All backend microservices use some common infrastructure, namely the API Gateway and the lambda function to handle the OPTIONS methods. Upon deployment, this is the order in which those services are created:
