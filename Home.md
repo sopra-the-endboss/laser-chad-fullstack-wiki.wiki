@@ -11,7 +11,7 @@ Whether you want to sell or buy electornics, the LaserChads platform's got your 
 # Description of the high level architecture
 The project consists of a frontend and a backend component. The backend infrastructure follows a strict microservice oriented architecture, using localstack to emulate AWS services. This architecture guarantees a strong availabilty and scalability of the backend. The usage of the localstack services makes it possible to run the project on actual AWS cloud services with ease.  
 
-![Highlevel Architecture](https://github.com/sopra-the-endboss/laser-chad-fullstack/blob/main/ASE%20Architecture%20Diagram-Architecture%20Overview_1.drawio.svg)
+![Highlevel Architecture](https://github.com/sopra-the-endboss/laser-chad-fullstack/blob/main/ASE%20Architecture%20Diagram%20Final.JPG?raw=true "Title")
 
 
 
